@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { QuickRequestModal } from "@/components/CTA/QuickRequestModal";
 import {
-  QuickRequestModal,
+  OPEN_QUICK_REQUEST_EVENT,
+  openQuickRequestModal,
   type EquipmentKind,
-} from "@/components/CTA/QuickRequestModal";
-import { OPEN_QUICK_REQUEST_EVENT } from "@/lib/quickRequest";
+} from "@/lib/quickRequest";
 
 function ArrowIcon() {
   return (
@@ -35,10 +36,16 @@ export function FinalCTASection() {
     setIsModalOpen(true);
   };
 
+  const onCtaClick = (kind: EquipmentKind) => {
+    openQuickRequestModal(kind);
+  };
+
   useEffect(() => {
     const onOpenRequest = (event: Event) => {
       const customEvent = event as CustomEvent<{ kind?: EquipmentKind }>;
-      openModal(customEvent.detail?.kind ?? "heat-exchanger");
+      const kind = customEvent.detail?.kind ?? "heat-exchanger";
+      if (window.matchMedia("(max-width: 767px)").matches) return;
+      openModal(kind);
     };
 
     window.addEventListener(OPEN_QUICK_REQUEST_EVENT, onOpenRequest);
@@ -89,7 +96,7 @@ export function FinalCTASection() {
         <div className="flex flex-wrap items-center gap-4 lg:gap-6">
           <button
             type="button"
-            onClick={() => openModal("heat-exchanger")}
+            onClick={() => onCtaClick("heat-exchanger")}
             className="group inline-flex items-center gap-3 rounded-full bg-accent-500 px-6 py-3.5 text-[14px] font-medium text-white shadow-[0_18px_40px_-18px_rgba(63,166,255,0.7)] transition hover:bg-accent-400 hover:shadow-[0_22px_50px_-18px_rgba(63,166,255,0.9)]"
           >
             <span>Отправить проект</span>
@@ -100,7 +107,7 @@ export function FinalCTASection() {
 
           <button
             type="button"
-            onClick={() => openModal("pump-station")}
+            onClick={() => onCtaClick("pump-station")}
             className="group inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/[0.03] px-6 py-3.5 text-[14px] font-medium text-white/90 transition hover:border-white/60 hover:bg-white/[0.07] hover:text-white"
           >
             <span>Получить расчёт</span>

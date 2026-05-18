@@ -65,7 +65,7 @@ export function HeroSection() {
       </div>
 
       {/* 4. Прогресс-бар (Telegram Stories) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20">
         <div className="mx-auto max-w-[1280px] px-6 pb-8 lg:px-10">
           <div className="pointer-events-auto">
             <StoryProgress

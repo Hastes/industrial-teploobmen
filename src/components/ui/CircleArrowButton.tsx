@@ -30,11 +30,11 @@ function ArrowIcon() {
  */
 export function CircleArrowButton({ href, label, onClick, ...rest }: Props) {
   const content = (
-    <span className="group inline-flex items-center gap-4 text-white">
+    <span className="group inline-flex max-w-full items-center gap-4 text-white">
       <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/40 transition group-hover:border-white group-hover:bg-white group-hover:text-ink-950">
         <ArrowIcon />
       </span>
-      <span className="text-[13px] font-medium tracking-wide text-white/90 group-hover:text-white">
+      <span className="min-w-0 max-w-[calc(100vw-7rem)] text-[13px] font-medium leading-snug tracking-wide text-white/90 group-hover:text-white sm:max-w-none">
         {label}
       </span>
     </span>

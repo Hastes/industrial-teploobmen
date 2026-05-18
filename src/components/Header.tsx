@@ -85,7 +85,9 @@ export function Header() {
   }, []);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-30">
+    <header
+      className={`absolute inset-x-0 top-0 ${isMenuOpen ? "z-50" : "z-40"}`}
+    >
       <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-6 lg:px-10">
         <Logo />
 
@@ -117,7 +119,7 @@ export function Header() {
         }`}
       >
         <div
-          className={`fixed inset-0 z-20 bg-black/50 transition ${
+          className={`fixed inset-0 z-40 bg-black/50 transition ${
             isMenuOpen ? "opacity-100" : "opacity-0"
           }`}
           onClick={closeMenu}
@@ -127,7 +129,7 @@ export function Header() {
         <nav
           id="site-menu"
           aria-label="Меню сайта"
-          className={`absolute inset-x-0 top-20 z-30 transition ${
+          className={`absolute inset-x-0 top-20 z-50 transition ${
             isMenuOpen
               ? "translate-y-0 opacity-100"
               : "-translate-y-2 opacity-0"

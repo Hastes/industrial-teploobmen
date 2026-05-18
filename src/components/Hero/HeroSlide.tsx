@@ -52,7 +52,7 @@ export function HeroSlideContent({ slide, isActive }: LayerProps) {
       }`}
     >
       <div className="relative mx-auto flex h-full max-w-[1280px] flex-col justify-center px-6 lg:px-10">
-        <div className="max-w-xl">
+        <div className="min-w-0 w-full max-w-xl">
           <p
             className={`mb-6 text-xs uppercase tracking-[0.22em] text-white/60 transition-all duration-700 ${
               isActive ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
@@ -61,7 +61,8 @@ export function HeroSlideContent({ slide, isActive }: LayerProps) {
             {slide.eyebrow}
           </p>
           <h1
-            className={`font-display text-[56px] font-semibold leading-[1.05] tracking-tight text-white transition-all duration-700 sm:text-[68px] lg:text-[88px] ${
+            lang="ru"
+            className={`break-words font-display text-[30px] font-semibold leading-[1.08] tracking-tight text-white transition-all duration-700 sm:text-[56px] lg:text-[88px] ${
               isActive ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
             }`}
           >
@@ -72,7 +73,7 @@ export function HeroSlideContent({ slide, isActive }: LayerProps) {
             ))}
           </h1>
           <p
-            className={`mt-8 max-w-[420px] text-[15px] leading-relaxed text-white/70 transition-all duration-700 delay-75 ${
+            className={`mt-6 max-w-[420px] text-sm leading-relaxed text-white/70 transition-all duration-700 delay-75 sm:mt-8 sm:text-[15px] ${
               isActive ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
             }`}
           >
