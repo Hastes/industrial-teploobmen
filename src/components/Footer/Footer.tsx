@@ -37,6 +37,7 @@ const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Решения", href: "#solutions" },
   { label: "Процесс", href: "#process" },
   { label: "Кейсы", href: "#cases" },
+  { label: "Новости", href: "#news" },
   { label: "Цена", href: "#pricing" },
 ];
 
